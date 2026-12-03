@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Rick and Morty</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar placeholder="Buscar personaje" debounce="500" (ionInput)="onSearch($event)"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    @for (c of characters; track c.id) {
+      <ion-item [routerLink]="['/character', c.id]" detail="true">
+        <ion-avatar slot="start">
+          <img [src]="c.image" [alt]="c.name" />
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ c.name }}</h2>
+          <p>{{ c.species }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="c.status === 'Alive' ? 'success' : c.status === 'Dead' ? 'danger' : 'medium'">
+          {{ c.status }}
+        </ion-badge>
+      </ion-item>
+    }
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>
